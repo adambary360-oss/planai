@@ -1,9 +1,8 @@
 import {aiparametermodal} from "/ui.js";
-import {loedddachboard} from "/api.js";
+import {loedddachboard , keyapi , post_and_getAI} from "/api.js";
 import { Submitvalidation } from "/form.js";
 
 const btndemo = document.getElementById("btndemo")
-
 btndemo.addEventListener("click", () => {
    loedddachboard("/data/sample-plan.json")
    console.log("demo");
@@ -11,7 +10,7 @@ btndemo.addEventListener("click", () => {
 
 aiparametermodal()
 Submitvalidation()
-
+keyapi()
 
 
 
@@ -59,6 +58,7 @@ export function affichageDachBoerd(data) {
       )
    })
 }
+
 
 const selectedprojet = JSON.parse(localStorage.getItem("setselectedprojet")) || null
 

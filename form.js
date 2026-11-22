@@ -1,13 +1,17 @@
+import { keyapi, post_and_getAI } from "./api.js";
 
-export function Submitvalidation() {
+
+export  function Submitvalidation() {
 
     const form = document.getElementById("form")
     if (!form) return
-
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async(e) => {
         e.preventDefault()
         const validation = $(form).parsley().isValid()
         if (!validation) return
+        if (keyapi === "") {alert("il n a pas de cle api")
+            
+        }
         console.log("form valid");
     
             const projectName= document.getElementById("projectName").value.trim()
@@ -60,7 +64,15 @@ Return ONLY a valid JSON object, with no markdown, no code fences and no text be
 }
 Property names and allowed values must be written exactly as shown above.estimatedTime and totalEstimatedHours must be numbers, not strings.totalEstimatedHours must equal the sum of all estimatedTime values.Generate between 8 and 40 tasks, depending on the project duration, the team size and the difficulty level.
 --- FIN DU PROMPT ---`
-return textprompt  
-    })
+try{
+    const aiData = await post_and_getAI(textprompt);
+    console.log(aiData);
+    
 }
+catch (error) {
+      console.error("Erreur mlli kna kan-siftou l'AI:", error.message);
+    }
 
+}
+)
+}
