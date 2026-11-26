@@ -1,3 +1,4 @@
+import { projets , setstocageprojet } from "./affichage.js";
 import { keyapi, post_and_getAI } from "./api.js";
 
 
@@ -64,14 +65,28 @@ Return ONLY a valid JSON object, with no markdown, no code fences and no text be
 }
 Property names and allowed values must be written exactly as shown above.estimatedTime and totalEstimatedHours must be numbers, not strings.totalEstimatedHours must equal the sum of all estimatedTime values.Generate between 8 and 40 tasks, depending on the project duration, the team size and the difficulty level.
 --- FIN DU PROMPT ---`
-try{
-    const aiData = await post_and_getAI(textprompt);
-    console.log(aiData);
+
+    const data = await post_and_getAI(textprompt);
+  console.log(data);
+  
+      let exists = false
+   for (let projet of projets) {
+      if (projet.projectName === data[0].projectName) {
+         exists = true
+         break;
+      }
+   }
+   
+   if (exists) { alert("cet projet deja exist"); }
+   else {
+      
+      projets.push(data)
+      
+      console.log(projets);
+setstocageprojet(projets)
+
     
 }
-catch (error) {
-      console.error("Erreur mlli kna kan-siftou l'AI:", error.message);
-    }
 
 }
 )

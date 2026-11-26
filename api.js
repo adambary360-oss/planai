@@ -1,6 +1,7 @@
 
 import { affichageDachBoerd, setstocageprojet, projets } from "/affichage.js";
 
+   
 
 
 export async function loedddachboard(url) {
@@ -86,6 +87,7 @@ try{
 
    return JSON.parse(cleaned);
 
+   
 
 }
 
